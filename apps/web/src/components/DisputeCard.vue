@@ -7,23 +7,38 @@ const props = defineProps<{ dispute: DisputeSummary }>();
 const personaName = computed(() =>
   props.dispute.verdictSummary?.persona === "deep_thought" ? "深思" : "马文"
 );
+
+const statusLabel = computed(() => {
+  return {
+    pending: "待辩论",
+    judging: "宣判中",
+    judging_failed: "宣判受阻",
+    judged: "已宣判"
+  }[props.dispute.status];
+});
+
+const summaryLine = computed(() => {
+  if (props.dispute.verdictSummary) {
+    return `${personaName.value}：${props.dispute.verdictSummary.reasoning}`;
+  }
+
+  return `截止于 ${new Date(props.dispute.deadlineAt).toLocaleString("zh-CN")}`;
+});
 </script>
 
 <template>
-  <RouterLink :to="`/disputes/${dispute.id}`" class="dispute-card">
-    <div class="card-header">
-      <h3>{{ dispute.title }}</h3>
-      <span class="status-chip" :data-status="dispute.status">{{ dispute.status }}</span>
+  <RouterLink :to="`/disputes/${dispute.id}`" class="terminal-entry">
+    <div class="terminal-entry__header">
+      <p class="terminal-entry__eyebrow">{{ statusLabel }}</p>
+      <span class="status-chip" :data-status="dispute.status">{{ statusLabel }}</span>
     </div>
 
-    <p class="card-meta">已提交 {{ dispute.opinionCount }} 份意见书</p>
+    <h3>{{ dispute.title }}</h3>
+    <p class="terminal-entry__summary">{{ summaryLine }}</p>
 
-    <p v-if="dispute.verdictSummary" class="card-verdict">
-      <span>{{ personaName }}：</span>
-      <span>{{ dispute.verdictSummary.reasoning }}</span>
-    </p>
-    <p v-else class="card-verdict muted">
-      截止于 {{ new Date(dispute.deadlineAt).toLocaleString("zh-CN") }}
-    </p>
+    <div class="terminal-entry__footer">
+      <span>已收录 {{ dispute.opinionCount }} 份意见</span>
+      <span>查看案件</span>
+    </div>
   </RouterLink>
 </template>

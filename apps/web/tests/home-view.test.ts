@@ -35,12 +35,15 @@ describe("HomeView", () => {
     );
   });
 
-  it("renders active disputes and history on the same screen", async () => {
+  it("renders the guide cover, persona rail, and dispute archive", async () => {
     render(HomeView);
 
+    expect(await screen.findByRole("heading", { name: "分歧终端机" })).toBeInTheDocument();
+    expect(await screen.findByText("今日值班人格")).toBeInTheDocument();
     expect(await screen.findByText("待辩论")).toBeInTheDocument();
-    expect(await screen.findByText("已宣判")).toBeInTheDocument();
+    expect(await screen.findByText("既往判例")).toBeInTheDocument();
     expect(await screen.findByText("官网首页要不要重做")).toBeInTheDocument();
-    expect(await screen.findByText("先活，再浪漫。")).toBeInTheDocument();
+    expect(await screen.findByText("马文：先活，再浪漫。")).toBeInTheDocument();
+    expect(await screen.findByText("已收录 6 份意见")).toBeInTheDocument();
   });
 });
