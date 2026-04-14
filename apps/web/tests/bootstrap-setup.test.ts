@@ -70,6 +70,7 @@ describe("bootstrap setup flow", () => {
     await router.push("/");
     await router.isReady();
 
+    expect(await screen.findByText("初次接入指南")).toBeInTheDocument();
     expect(await screen.findByText("终端机校准")).toBeInTheDocument();
 
     await fireEvent.update(await screen.findByLabelText("API Key"), "sk-test");

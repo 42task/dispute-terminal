@@ -34,45 +34,63 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <main class="page-shell page-shell--form page-panel panel-form">
-    <h2>发起新分歧</h2>
+  <main class="page-shell page-shell--wide create-dispute-view">
+    <section class="guide-aside guide-panel">
+      <p class="guide-kicker">案件录入协议</p>
+      <h2>案件投递表</h2>
+      <p class="section-copy">把问题、候选方向和截止时间交代清楚，终端机才有机会替你们结束这场消耗战。</p>
+    </section>
 
-    <label>
-      发起人昵称
-      <input v-model="creatorNickname" aria-label="发起人昵称" required />
-    </label>
+    <form class="guide-panel ruled-form create-form" @submit.prevent="handleSubmit">
+      <section class="form-section">
+        <p class="guide-kicker">发起人信息</p>
+        <label>
+          发起人昵称
+          <input v-model="creatorNickname" aria-label="发起人昵称" required />
+        </label>
+      </section>
 
-    <label>
-      分歧标题
-      <input v-model="title" aria-label="分歧标题" required />
-    </label>
+      <section class="form-section">
+        <p class="guide-kicker">分歧主问题</p>
+        <label>
+          分歧标题
+          <input v-model="title" aria-label="分歧标题" required />
+        </label>
 
-    <label>
-      问题正文
-      <textarea v-model="problemStatement" aria-label="问题正文" rows="6" required />
-    </label>
+        <label>
+          问题正文
+          <textarea v-model="problemStatement" aria-label="问题正文" rows="6" required />
+        </label>
+      </section>
 
-    <label>
-      候选方向
-      <textarea
-        v-model="optionsText"
-        aria-label="候选方向"
-        rows="4"
-        placeholder="每行一个方向"
-        required
-      />
-    </label>
+      <section class="form-section">
+        <p class="guide-kicker">候选方向</p>
+        <label>
+          候选方向
+          <textarea
+            v-model="optionsText"
+            aria-label="候选方向"
+            rows="4"
+            placeholder="每行一个方向"
+            required
+          />
+        </label>
+      </section>
 
-    <label>
-      截止时间
-      <input v-model="deadlineAt" aria-label="截止时间" type="datetime-local" required />
-    </label>
+      <section class="form-section">
+        <p class="guide-kicker">时间与附件</p>
+        <label>
+          截止时间
+          <input v-model="deadlineAt" aria-label="截止时间" type="datetime-local" required />
+        </label>
 
-    <label>
-      图片附件
-      <input type="file" multiple accept="image/*" @change="handleFileChange" />
-    </label>
+        <label>
+          图片附件
+          <input type="file" multiple accept="image/*" @change="handleFileChange" />
+        </label>
+      </section>
 
-    <button class="terminal-button" type="button" @click="handleSubmit">提交给终端机</button>
+      <button class="terminal-button" type="submit">提交给终端机</button>
+    </form>
   </main>
 </template>

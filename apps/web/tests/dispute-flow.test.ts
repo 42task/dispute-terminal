@@ -93,6 +93,8 @@ describe("create and detail flow", () => {
     await router.push("/");
     await router.isReady();
 
+    expect(await screen.findByText("案件投递表")).toBeInTheDocument();
+
     await fireEvent.update(screen.getByLabelText("发起人昵称"), "Arthur");
     await fireEvent.update(screen.getByLabelText("分歧标题"), "官网首页要不要重做");
     await fireEvent.update(screen.getByLabelText("问题正文"), "大家都受够了这个首页。");

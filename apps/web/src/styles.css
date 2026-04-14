@@ -323,6 +323,96 @@ a {
   font-weight: 700;
 }
 
+.setup-view,
+.create-dispute-view {
+  display: grid;
+  gap: 24px;
+}
+
+.setup-board {
+  padding: 28px;
+  display: grid;
+  gap: 20px;
+}
+
+.setup-board__copy {
+  display: grid;
+  gap: 12px;
+}
+
+.setup-board__form,
+.create-form {
+  padding: 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(31, 43, 69, 0.12);
+  background: rgba(255, 255, 255, 0.44);
+}
+
+.guide-aside {
+  padding: 28px;
+  display: grid;
+  gap: 12px;
+}
+
+.ruled-form {
+  position: relative;
+}
+
+.ruled-form::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 18px;
+  border: 1px dashed rgba(31, 43, 69, 0.14);
+  pointer-events: none;
+}
+
+.panel-form,
+.create-form {
+  display: grid;
+  gap: 18px;
+}
+
+.form-section {
+  display: grid;
+  gap: 12px;
+}
+
+.panel-form label,
+.create-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.panel-form input,
+.panel-form textarea,
+.panel-form select,
+.create-form input,
+.create-form textarea,
+.create-form select {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: var(--field-radius);
+  border: 1px solid rgba(31, 43, 69, 0.14);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  font: inherit;
+}
+
+.panel-form textarea,
+.create-form textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.setup-error {
+  margin: 0;
+  color: #9f2d21;
+  font-weight: 800;
+}
+
 @media (max-width: 900px) {
   .topbar {
     display: grid;
