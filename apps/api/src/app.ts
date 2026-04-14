@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import express from "express";
 import { loadConfig, type AppConfig } from "./config.js";
 import { openDatabase } from "./db/database.js";
@@ -26,6 +28,15 @@ export function createApp(dependencies: AppDependencies = {}) {
   });
 
   app.use("/api/disputes", createDisputesRouter(repository, storage));
+
+  const webDistPath = resolve(process.cwd(), "apps/web/dist");
+
+  if (existsSync(webDistPath)) {
+    app.use(express.static(webDistPath));
+    app.get(/^(?!\/api|\/uploads).*/, (_request, response) => {
+      response.sendFile(resolve(webDistPath, "index.html"));
+    });
+  }
 
   return app;
 }

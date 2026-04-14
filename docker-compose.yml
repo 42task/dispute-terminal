@@ -1,0 +1,16 @@
+services:
+  dispute-terminal:
+    build: .
+    ports:
+      - "3008:3008"
+    environment:
+      PORT: 3008
+      DATABASE_PATH: /app/data/dispute-terminal.sqlite
+      UPLOAD_DIR: /app/data/uploads
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      DEEP_THOUGHT_PROBABILITY: ${DEEP_THOUGHT_PROBABILITY:-0.042}
+      SCHEDULER_INTERVAL_MS: ${SCHEDULER_INTERVAL_MS:-5000}
+    volumes:
+      - ./data:/app/data

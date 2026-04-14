@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [vue()],
   test: {
     environment: "jsdom",
+    include: ["tests/**/*.test.ts"],
     setupFiles: ["tests/setup.ts"]
   }
 });
