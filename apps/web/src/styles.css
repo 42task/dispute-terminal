@@ -318,6 +318,163 @@ a {
   background: rgba(255, 255, 255, 0.7);
 }
 
+.detail-view {
+  display: grid;
+  gap: 24px;
+}
+
+.detail-hero,
+.detail-main,
+.detail-note {
+  padding: 28px;
+  display: grid;
+  gap: 16px;
+}
+
+.detail-hero h1 {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 72px);
+  line-height: 0.96;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+
+.detail-main {
+  gap: 22px;
+}
+
+.detail-block {
+  display: grid;
+  gap: 14px;
+}
+
+.detail-sidebar {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.verdict-banner {
+  padding: 28px;
+  border-radius: 28px;
+  border: 1px solid rgba(24, 53, 127, 0.16);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 30%),
+    linear-gradient(135deg, rgba(240, 100, 73, 0.96), rgba(255, 156, 60, 0.96));
+  color: #fff8ed;
+  box-shadow: 0 18px 38px rgba(240, 100, 73, 0.22);
+}
+
+.verdict-banner h2,
+.verdict-banner__choice,
+.verdict-banner__persona,
+.verdict-banner__reasoning {
+  margin: 0;
+}
+
+.verdict-banner__choice {
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.verdict-banner__persona {
+  margin-top: 12px;
+  font-weight: 800;
+}
+
+.verdict-banner__reasoning {
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+.attachment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.attachment-card {
+  display: block;
+}
+
+.attachment-figure {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.attachment-figure img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid rgba(31, 43, 69, 0.12);
+}
+
+.attachment-caption {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.option-list,
+.opinion-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.option-list__item--chosen {
+  color: var(--panic-red);
+  font-weight: 900;
+}
+
+.opinion-composer {
+  margin-top: 10px;
+  padding: 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(31, 43, 69, 0.12);
+  background: rgba(255, 255, 255, 0.46);
+  display: grid;
+  gap: 18px;
+}
+
+.opinion-composer label {
+  display: grid;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.opinion-composer input,
+.opinion-composer textarea,
+.opinion-composer select {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: var(--field-radius);
+  border: 1px solid rgba(31, 43, 69, 0.14);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  font: inherit;
+}
+
+.opinion-composer textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.opinion-composer .form-section {
+  display: grid;
+  gap: 12px;
+}
+
 .setup-error {
   color: #9f2d21;
   font-weight: 700;
@@ -411,6 +568,17 @@ a {
   margin: 0;
   color: #9f2d21;
   font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-main,
+  .detail-sidebar {
+    min-width: 0;
+  }
 }
 
 @media (max-width: 900px) {

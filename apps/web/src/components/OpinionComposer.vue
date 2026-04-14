@@ -25,26 +25,33 @@ function handleSubmit() {
 </script>
 
 <template>
-  <form class="panel-form" @submit.prevent="handleSubmit">
-    <label>
-      昵称
-      <input v-model="nickname" required />
-    </label>
+  <form class="opinion-composer ruled-form" @submit.prevent="handleSubmit">
+    <div class="form-section">
+      <p class="guide-kicker">追加意见</p>
+      <label>
+        昵称
+        <input v-model="nickname" required />
+      </label>
+    </div>
 
-    <label>
-      支持方向
-      <select v-model="optionId" required>
-        <option disabled value="">请选择</option>
-        <option v-for="option in props.options" :key="option.id" :value="option.id">
-          {{ option.label }}
-        </option>
-      </select>
-    </label>
+    <div class="form-section">
+      <label>
+        支持方向
+        <select v-model="optionId" required>
+          <option disabled value="">请选择</option>
+          <option v-for="option in props.options" :key="option.id" :value="option.id">
+            {{ option.label }}
+          </option>
+        </select>
+      </label>
+    </div>
 
-    <label>
-      你的意见
-      <textarea v-model="opinionText" rows="4" required />
-    </label>
+    <div class="form-section">
+      <label>
+        你的意见
+        <textarea v-model="opinionText" rows="4" required />
+      </label>
+    </div>
 
     <button class="terminal-button" type="submit">提交意见书</button>
   </form>

@@ -19,8 +19,10 @@ defineProps<{
       target="_blank"
       rel="noreferrer"
     >
-      <img :src="attachment.url" :alt="attachment.originalFilename" />
-      <span>{{ attachment.originalFilename }}</span>
+      <figure class="attachment-figure">
+        <img :src="attachment.url" :alt="attachment.originalFilename" />
+        <figcaption class="attachment-caption">{{ attachment.originalFilename }}</figcaption>
+      </figure>
     </a>
   </div>
 </template>
