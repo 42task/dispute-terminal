@@ -24,4 +24,15 @@ describe("layout rhythm", () => {
     expect(stylesheet).toContain(".page-shell {");
     expect(stylesheet).toContain("width: min(100%, var(--page-width-wide));");
   });
+
+  it("defines responsive guide layouts and restrained hero motion", () => {
+    expect(stylesheet).toContain("@keyframes guideFloat");
+    expect(stylesheet).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(stylesheet).toContain("animation: none;");
+    expect(stylesheet).toContain("@media (max-width: 960px)");
+    expect(stylesheet).toContain(".guide-cover {");
+    expect(stylesheet).toContain("  .app-masthead {\n    display: grid;");
+    expect(stylesheet).toContain("grid-template-columns: 1fr;");
+    expect(stylesheet).toContain(".detail-grid {");
+  });
 });

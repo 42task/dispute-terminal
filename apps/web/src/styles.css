@@ -860,3 +860,69 @@ a {
     padding: 20px;
   }
 }
+
+.guide-cover-art {
+  animation: guideFloat 9s ease-in-out infinite;
+}
+
+@keyframes guideFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-cover-art {
+    animation: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    padding: 18px;
+  }
+
+  .app-masthead,
+  .guide-cover,
+  .setup-board,
+  .detail-hero,
+  .detail-main {
+    padding: 22px;
+  }
+
+  .app-masthead {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .app-masthead,
+  .guide-cover,
+  .terminal-grid,
+  .detail-grid,
+  .create-dispute-view {
+    grid-template-columns: 1fr;
+  }
+
+  .masthead-rail {
+    justify-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-cn {
+    font-size: clamp(32px, 13vw, 54px);
+  }
+
+  .guide-cover-art {
+    min-height: 280px;
+  }
+
+  .terminal-button {
+    width: 100%;
+  }
+}
