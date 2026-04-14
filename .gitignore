@@ -1,3 +1,4 @@
 .copilot-specs-cache/
 .superpowers/
 .worktrees/
+node_modules/
