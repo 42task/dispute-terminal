@@ -1,6 +1,36 @@
-import type { DisputeDetail, DisputeSummary } from "./types";
+import type { BootstrapStatus, DisputeDetail, DisputeSummary } from "./types";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+
+export async function getBootstrapStatus(): Promise<BootstrapStatus> {
+  const response = await fetch(`${API_BASE}/api/system/bootstrap`);
+
+  if (!response.ok) {
+    throw new Error("Failed to load bootstrap status.");
+  }
+
+  return response.json();
+}
+
+export async function saveBootstrapSettings(payload: {
+  apiKey: string;
+  baseUrl: string;
+  model: string;
+}): Promise<BootstrapStatus> {
+  const response = await fetch(`${API_BASE}/api/system/bootstrap`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to save bootstrap settings.");
+  }
+
+  return response.json();
+}
 
 export async function listDisputes(): Promise<{ items: DisputeSummary[] }> {
   const response = await fetch(`${API_BASE}/api/disputes`);

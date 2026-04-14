@@ -7,43 +7,71 @@ import DisputeDetailView from "../src/views/DisputeDetailView.vue";
 
 describe("create and detail flow", () => {
   beforeEach(() => {
+    let configured = true;
+
     vi.stubGlobal(
       "fetch",
-      vi
-        .fn()
-        .mockResolvedValueOnce({
-          ok: true,
-          json: async () => ({
-            id: "new-dispute",
-            title: "官网首页要不要重做",
-            options: [
-              { id: "a", label: "立刻重做" },
-              { id: "b", label: "先不动" }
-            ]
-          })
-        })
-        .mockResolvedValueOnce({
-          ok: true,
-          json: async () => ({
-            id: "new-dispute",
-            title: "官网首页要不要重做",
-            status: "judged",
-            problemStatement: "大家都受够了这个首页。",
-            deadlineAt: "2030-01-01T00:00:00.000Z",
-            attachments: [],
-            options: [
-              { id: "a", label: "立刻重做" },
-              { id: "b", label: "先不动" }
-            ],
-            opinions: [],
-            verdict: {
-              chosenOptionId: "b",
-              persona: "marvin",
-              reasoning: "先别再次制造事故。",
-              judgedAt: "2030-01-01T01:00:00.000Z"
-            }
-          })
-        })
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = input.toString();
+        const method = init?.method ?? "GET";
+
+        if (url.endsWith("/api/system/bootstrap") && method === "GET") {
+          return {
+            ok: true,
+            json: async () =>
+              configured
+                ? {
+                    configured: true,
+                    providerType: "openai_compatible",
+                    baseUrl: "https://compatible.example.com/v1",
+                    model: "deepseek-chat"
+                  }
+                : { configured: false }
+          };
+        }
+
+        if (url.endsWith("/api/disputes") && method === "POST") {
+          return {
+            ok: true,
+            json: async () => ({
+              id: "new-dispute",
+              title: "官网首页要不要重做",
+              options: [
+                { id: "a", label: "立刻重做" },
+                { id: "b", label: "先不动" }
+              ]
+            })
+          };
+        }
+
+        if (url.endsWith("/api/disputes/new-dispute") && method === "GET") {
+          return {
+            ok: true,
+            json: async () => ({
+              id: "new-dispute",
+              title: "官网首页要不要重做",
+              status: "judged",
+              creatorNickname: "Arthur",
+              problemStatement: "大家都受够了这个首页。",
+              deadlineAt: "2030-01-01T00:00:00.000Z",
+              attachments: [],
+              options: [
+                { id: "a", label: "立刻重做" },
+                { id: "b", label: "先不动" }
+              ],
+              opinions: [],
+              verdict: {
+                chosenOptionId: "b",
+                persona: "marvin",
+                reasoning: "先别再次制造事故。",
+                judgedAt: "2030-01-01T01:00:00.000Z"
+              }
+            })
+          };
+        }
+
+        throw new Error(`Unexpected fetch: ${method} ${url}`);
+      })
     );
   });
 

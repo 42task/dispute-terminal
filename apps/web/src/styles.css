@@ -184,6 +184,22 @@ a {
   padding-left: 18px;
 }
 
+.setup-shell {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.setup-note {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.setup-error {
+  color: #9f2d21;
+  font-weight: 700;
+}
+
 @media (max-width: 900px) {
   .topbar,
   .home-grid {

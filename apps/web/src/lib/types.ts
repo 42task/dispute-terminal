@@ -38,3 +38,14 @@ export type DisputeDetail = {
     judgedAt: string;
   };
 };
+
+export type BootstrapStatus =
+  | {
+      configured: false;
+    }
+  | {
+      configured: true;
+      providerType: string;
+      baseUrl: string;
+      model: string;
+    };
