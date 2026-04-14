@@ -15,6 +15,7 @@
     "test:web": "npm --workspace apps/web run test",
     "test:codex-worklog-hook": "node --test tools/codex-worklog-hook/tests/*.test.mjs",
     "install:codex-worklog-hook": "node tools/codex-worklog-hook/install-codex-worklog-hook.mjs",
+    "install:kiro-worklog-hook": "node tools/codex-worklog-hook/install-kiro-worklog-hook.mjs --project .",
     "smoke": "tsx scripts/smoke-e2e.ts"
   }
 }

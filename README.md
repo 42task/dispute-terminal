@@ -34,15 +34,20 @@
 5. Codex worklog hook：
    `npm run test:codex-worklog-hook`
 
-## Codex Worklog Hook
+## Worklog Hooks
 
-本仓库通过子模块 `tools/codex-worklog-hook` 提供 Codex 工作日志安装包。
+本仓库通过子模块 `tools/codex-worklog-hook` 提供 Codex 和 Kiro 的工作日志安装包。
 
 1. 初始化子模块：
    `git submodule update --init --recursive`
-2. 安装到当前项目：
+2. 安装 Codex hook 到当前项目：
    `node tools/codex-worklog-hook/install-codex-worklog-hook.mjs --project .`
-3. 安装后重启 Codex，使新的 hook 配置生效。
+3. 安装 Kiro hook 到当前项目：
+   `node tools/codex-worklog-hook/install-kiro-worklog-hook.mjs --project .`
+4. 也可以直接使用 npm script：
+   `npm run install:codex-worklog-hook`
+   `npm run install:kiro-worklog-hook`
+5. 安装后重启 Codex / Kiro，使新的 hook 配置生效。
 
 ## 构建
 
