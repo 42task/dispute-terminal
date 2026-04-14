@@ -4,19 +4,24 @@ import express from "express";
 import { loadConfig, type AppConfig } from "./config.js";
 import { openDatabase } from "./db/database.js";
 import { createDisputeRepository } from "./repositories/dispute-repository.js";
+import { createSystemSettingsRepository } from "./repositories/system-settings-repository.js";
 import { createDisputesRouter } from "./routes/disputes.js";
+import { createSystemRouter } from "./routes/system.js";
 import { createAttachmentStorage } from "./services/attachment-storage.js";
 
 export type AppDependencies = {
   config?: AppConfig;
   repository?: ReturnType<typeof createDisputeRepository>;
+  systemSettingsRepository?: ReturnType<typeof createSystemSettingsRepository>;
   storage?: ReturnType<typeof createAttachmentStorage>;
 };
 
 export function createApp(dependencies: AppDependencies = {}) {
   const config = dependencies.config ?? loadConfig();
-  const repository =
-    dependencies.repository ?? createDisputeRepository(openDatabase(config.databasePath));
+  const db = openDatabase(config.databasePath);
+  const repository = dependencies.repository ?? createDisputeRepository(db);
+  const systemSettingsRepository =
+    dependencies.systemSettingsRepository ?? createSystemSettingsRepository(db);
   const storage = dependencies.storage ?? createAttachmentStorage(config.uploadDir);
   const app = express();
 
@@ -28,6 +33,7 @@ export function createApp(dependencies: AppDependencies = {}) {
   });
 
   app.use("/api/disputes", createDisputesRouter(repository, storage));
+  app.use("/api/system", createSystemRouter(systemSettingsRepository));
 
   const webDistPath = resolve(process.cwd(), "apps/web/dist");
 

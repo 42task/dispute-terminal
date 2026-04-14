@@ -57,5 +57,14 @@ export function migrate(db: Database.Database) {
       FOREIGN KEY (dispute_id) REFERENCES disputes(id) ON DELETE CASCADE,
       FOREIGN KEY (chosen_option_id) REFERENCES dispute_options(id) ON DELETE CASCADE
     );
+
+    CREATE TABLE IF NOT EXISTS system_settings (
+      singleton_key TEXT PRIMARY KEY,
+      provider_type TEXT NOT NULL,
+      api_key TEXT NOT NULL,
+      base_url TEXT NOT NULL,
+      model TEXT NOT NULL,
+      configured_at TEXT NOT NULL
+    );
   `);
 }
