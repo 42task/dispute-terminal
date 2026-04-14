@@ -21,7 +21,7 @@ const judged = computed(() => items.value.filter((item) => item.status === "judg
 </script>
 
 <template>
-  <main class="home-grid">
+  <main class="page-shell page-shell--wide home-grid">
     <section class="hero-panel">
       <p class="eyebrow">今日值班人格</p>
       <h2>马文</h2>

@@ -34,7 +34,7 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <main class="panel-form page-panel">
+  <main class="page-shell page-shell--form page-panel panel-form">
     <h2>发起新分歧</h2>
 
     <label>

@@ -8,6 +8,13 @@
   --mint: #71e39d;
   --cream: #fff0b2;
   --line: rgba(23, 38, 53, 0.12);
+  --page-width-wide: 1120px;
+  --page-width-narrow: 960px;
+  --page-width-form: 860px;
+  --panel-radius: 16px;
+  --control-radius: 14px;
+  --field-radius: 10px;
+  --media-radius: 12px;
   font-family: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--ink);
   background:
@@ -30,16 +37,36 @@ a {
 }
 
 .app-shell {
-  max-width: 1180px;
+  width: min(100%, calc(var(--page-width-wide) + 48px));
   margin: 0 auto;
   padding: 24px;
+  display: grid;
+  gap: 24px;
+}
+
+.page-shell {
+  width: min(100%, var(--page-width-narrow));
+  margin: 0 auto;
+}
+
+.page-shell--wide {
+  max-width: var(--page-width-wide);
+}
+
+.page-shell--narrow {
+  max-width: var(--page-width-narrow);
+}
+
+.page-shell--form {
+  max-width: var(--page-width-form);
 }
 
 .topbar,
 .hero-panel,
 .list-panel,
-.dispute-card {
-  border-radius: 24px;
+.dispute-card,
+.page-panel {
+  border-radius: var(--panel-radius);
   border: 1px solid var(--line);
   background: var(--panel);
   box-shadow: 0 12px 32px rgba(23, 38, 53, 0.08);
@@ -50,18 +77,21 @@ a {
   justify-content: space-between;
   gap: 24px;
   padding: 24px;
-  margin-bottom: 24px;
 }
 
 .hero-panel,
-.list-panel {
+.list-panel,
+.page-panel {
+  width: 100%;
+  min-width: 0;
   padding: 20px;
 }
 
 .home-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  align-items: start;
 }
 
 .list-panel:last-child {
@@ -86,8 +116,8 @@ a {
   align-items: center;
   justify-content: center;
   min-width: 140px;
-  padding: 0 18px;
-  border-radius: 999px;
+  padding: 12px 18px;
+  border-radius: var(--control-radius);
   background: var(--accent);
   color: #fff;
   font-weight: 700;
@@ -112,21 +142,13 @@ a {
 
 .status-chip {
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--control-radius);
   background: var(--cream);
   font-size: 12px;
 }
 
 .status-chip[data-status="judged"] {
   background: var(--mint);
-}
-
-.page-panel {
-  border-radius: 24px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  box-shadow: 0 12px 32px rgba(23, 38, 53, 0.08);
-  padding: 20px;
 }
 
 .detail-layout {
@@ -150,7 +172,7 @@ a {
 .panel-form select {
   width: 100%;
   padding: 12px 14px;
-  border-radius: 16px;
+  border-radius: var(--field-radius);
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.85);
   color: var(--ink);
@@ -171,7 +193,7 @@ a {
   width: 100%;
   height: 160px;
   object-fit: cover;
-  border-radius: 18px;
+  border-radius: var(--media-radius);
 }
 
 .verdict-panel {
@@ -201,9 +223,11 @@ a {
 }
 
 @media (max-width: 900px) {
-  .topbar,
+  .topbar {
+    display: grid;
+  }
+
   .home-grid {
     grid-template-columns: 1fr;
-    display: grid;
   }
 }

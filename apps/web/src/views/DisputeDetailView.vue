@@ -34,7 +34,7 @@ async function submitOpinion(payload: {
 </script>
 
 <template>
-  <main v-if="dispute" class="detail-layout">
+  <main v-if="dispute" class="page-shell page-shell--narrow detail-layout">
     <section class="page-panel">
       <p class="eyebrow">分歧详情</p>
       <h2>{{ dispute.title }}</h2>
