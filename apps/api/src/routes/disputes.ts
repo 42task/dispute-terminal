@@ -12,6 +12,12 @@ const createDisputeSchema = z.object({
   optionsJson: z.string().min(1)
 });
 
+const createOpinionSchema = z.object({
+  nickname: z.string().trim().min(1),
+  optionId: z.string().trim().min(1),
+  opinionText: z.string().trim().min(1)
+});
+
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
@@ -25,6 +31,21 @@ type Storage = ReturnType<typeof createAttachmentStorage>;
 
 export function createDisputesRouter(repository: Repository, storage: Storage) {
   const router = Router();
+
+  router.get("/", (_request, response) => {
+    response.json(repository.listDisputes());
+  });
+
+  router.get("/:disputeId", (request, response) => {
+    const dispute = repository.getDisputeById(request.params.disputeId);
+
+    if (!dispute) {
+      response.status(404).json({ message: "这场分歧已经漂流到别的宇宙了。" });
+      return;
+    }
+
+    response.json(dispute);
+  });
 
   router.post("/", upload.array("images", 6), (request, response) => {
     const parsed = createDisputeSchema.safeParse(request.body);
@@ -54,6 +75,27 @@ export function createDisputesRouter(repository: Repository, storage: Storage) {
     });
 
     response.status(201).json(created);
+  });
+
+  router.post("/:disputeId/opinions", (request, response) => {
+    const parsed = createOpinionSchema.safeParse(request.body);
+
+    if (!parsed.success) {
+      response.status(400).json({
+        message: "请把你的立场说完整，马文已经够烦了。",
+        issues: parsed.error.flatten()
+      });
+      return;
+    }
+
+    const opinion = repository.addOpinion({
+      disputeId: request.params.disputeId,
+      optionId: parsed.data.optionId,
+      nickname: parsed.data.nickname,
+      opinionText: parsed.data.opinionText
+    });
+
+    response.status(201).json(opinion);
   });
 
   return router;
