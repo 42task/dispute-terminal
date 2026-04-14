@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import OpenAI from "openai";
-import type { AppConfig } from "../../config.js";
 import type { ProviderDisputeInput, ProviderVerdict, VerdictProvider } from "./base.js";
+import type { OpenAICompatibleConfig } from "./openai-config.js";
 
 const verdictJsonSchema = {
   type: "object",
@@ -30,13 +30,20 @@ function buildInstructions(persona: "marvin" | "deep_thought") {
 }
 
 export class OpenAIVerdictProvider implements VerdictProvider {
-  private readonly client: OpenAI;
-
-  constructor(private readonly config: AppConfig) {
-    this.client = new OpenAI({ apiKey: config.openaiApiKey });
-  }
+  constructor(private readonly resolveConfig: () => OpenAICompatibleConfig) {}
 
   async generateVerdict(input: ProviderDisputeInput): Promise<ProviderVerdict> {
+    const runtimeConfig = this.resolveConfig();
+
+    if (!runtimeConfig.apiKey.trim()) {
+      throw new Error("Model provider is not configured.");
+    }
+
+    const client = new OpenAI({
+      apiKey: runtimeConfig.apiKey,
+      baseURL: runtimeConfig.baseURL
+    });
+
     const imageParts = input.attachments.map((attachment) => ({
       type: "input_image" as const,
       image_url: `data:${attachment.mimeType};base64,${readFileSync(attachment.storagePath).toString("base64")}`,
@@ -55,8 +62,8 @@ export class OpenAIVerdictProvider implements VerdictProvider {
       "请输出结构化 JSON，只返回 chosenOptionId 和 reasoning。"
     ].join("\n");
 
-    const response = await this.client.responses.create({
-      model: this.config.openaiModel,
+    const response = await client.responses.create({
+      model: runtimeConfig.model,
       instructions: buildInstructions(input.persona),
       input: [
         {
