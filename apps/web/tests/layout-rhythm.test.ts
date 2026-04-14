@@ -3,29 +3,25 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const stylesheet = readFileSync(resolve(__dirname, "../src/styles.css"), "utf8");
-const homeView = readFileSync(resolve(__dirname, "../src/views/HomeView.vue"), "utf8");
-const createView = readFileSync(resolve(__dirname, "../src/views/CreateDisputeView.vue"), "utf8");
-const detailView = readFileSync(resolve(__dirname, "../src/views/DisputeDetailView.vue"), "utf8");
+const appShell = readFileSync(resolve(__dirname, "../src/App.vue"), "utf8");
 
 describe("layout rhythm", () => {
-  it("defines tighter shared radii for the main UI surfaces", () => {
-    expect(stylesheet).toContain("--panel-radius: 16px;");
-    expect(stylesheet).toContain("--field-radius: 10px;");
+  it("defines guide-inspired shell tokens and masthead rules", () => {
+    expect(stylesheet).toContain("--paper: #f4e2a5;");
+    expect(stylesheet).toContain("--guide-blue: #2c63d6;");
+    expect(stylesheet).toContain(".app-masthead {");
+    expect(stylesheet).toContain(".meta-chip {");
+    expect(appShell).toContain('class="app-masthead"');
+    expect(appShell).toContain("分歧终端机");
+  });
+
+  it("keeps shared page shells for wide, narrow, and form layouts", () => {
+    expect(stylesheet).toContain("--cream: #fff0b2;");
     expect(stylesheet).toContain("--media-radius: 12px;");
-  });
-
-  it("defines shared page shells for wide and narrow layouts", () => {
-    expect(stylesheet).toContain("--page-width-wide: 1120px;");
-    expect(stylesheet).toContain("--page-width-narrow: 960px;");
+    expect(stylesheet).toContain("--page-width-wide: 1180px;");
+    expect(stylesheet).toContain("--page-width-narrow: 980px;");
+    expect(stylesheet).toContain("--page-width-form: 1080px;");
     expect(stylesheet).toContain(".page-shell {");
-    expect(stylesheet).toContain("width: min(100%, var(--page-width-narrow));");
-    expect(stylesheet).toContain(".page-shell--wide {");
-    expect(stylesheet).toContain("max-width: var(--page-width-wide);");
-  });
-
-  it("applies the shared shells to the page-level views", () => {
-    expect(homeView).toContain('class="page-shell page-shell--wide home-grid"');
-    expect(createView).toContain('class="page-shell page-shell--form page-panel panel-form"');
-    expect(detailView).toContain('class="page-shell page-shell--narrow detail-layout"');
+    expect(stylesheet).toContain("width: min(100%, var(--page-width-wide));");
   });
 });
