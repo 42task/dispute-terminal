@@ -1,15 +1,21 @@
 import express from "express";
-import { loadConfig } from "./config.js";
+import { loadConfig, type AppConfig } from "./config.js";
 import { openDatabase } from "./db/database.js";
 import { createDisputeRepository } from "./repositories/dispute-repository.js";
 import { createDisputesRouter } from "./routes/disputes.js";
 import { createAttachmentStorage } from "./services/attachment-storage.js";
 
-export function createApp() {
-  const config = loadConfig();
-  const db = openDatabase(config.databasePath);
-  const repository = createDisputeRepository(db);
-  const storage = createAttachmentStorage(config.uploadDir);
+export type AppDependencies = {
+  config?: AppConfig;
+  repository?: ReturnType<typeof createDisputeRepository>;
+  storage?: ReturnType<typeof createAttachmentStorage>;
+};
+
+export function createApp(dependencies: AppDependencies = {}) {
+  const config = dependencies.config ?? loadConfig();
+  const repository =
+    dependencies.repository ?? createDisputeRepository(openDatabase(config.databasePath));
+  const storage = dependencies.storage ?? createAttachmentStorage(config.uploadDir);
   const app = express();
 
   app.use(express.json());

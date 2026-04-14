@@ -11,8 +11,63 @@ export type CreateDisputeInput = {
   attachments: StoredAttachment[];
 };
 
+type DisputeRecord = {
+  id: string;
+  title: string;
+  problemStatement: string;
+  creatorNickname: string;
+  status: string;
+  deadlineAt: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+type DisputeOption = {
+  id: string;
+  label: string;
+  displayOrder: number;
+};
+
+type DisputeAttachment = {
+  id: string;
+  originalFilename: string;
+  storagePath: string;
+  url: string;
+  mimeType: string;
+  fileSize: number;
+  width: number | null;
+  height: number | null;
+  createdAt: string;
+};
+
+type DisputeOpinion = {
+  id: string;
+  optionId: string;
+  nickname: string;
+  opinionText: string;
+  createdAt: string;
+};
+
+type DisputeVerdict = {
+  chosenOptionId: string;
+  persona: string;
+  reasoning: string;
+  judgedAt: string;
+};
+
+type DisputeDetail = DisputeRecord & {
+  options: DisputeOption[];
+  attachments: DisputeAttachment[];
+  opinions: DisputeOpinion[];
+  verdict: DisputeVerdict | null;
+};
+
+type DueDispute = {
+  id: string;
+};
+
 export function createDisputeRepository(db: Database.Database) {
-  function getDisputeById(disputeId: string) {
+  function getDisputeById(disputeId: string): DisputeDetail | null {
     const dispute = db
       .prepare(
         `
@@ -29,18 +84,7 @@ export function createDisputeRepository(db: Database.Database) {
           WHERE d.id = ?
         `
       )
-      .get(disputeId) as
-      | {
-          id: string;
-          title: string;
-          problemStatement: string;
-          creatorNickname: string;
-          status: string;
-          deadlineAt: string;
-          createdAt: string;
-          updatedAt: string;
-        }
-      | undefined;
+      .get(disputeId) as DisputeRecord | undefined;
 
     if (!dispute) {
       return null;
@@ -55,7 +99,7 @@ export function createDisputeRepository(db: Database.Database) {
           ORDER BY display_order ASC
         `
       )
-      .all(disputeId) as Array<{ id: string; label: string; displayOrder: number }>;
+      .all(disputeId) as DisputeOption[];
 
     const attachments = db
       .prepare(
@@ -63,6 +107,7 @@ export function createDisputeRepository(db: Database.Database) {
           SELECT
             id,
             original_filename AS originalFilename,
+            storage_path AS storagePath,
             public_url AS url,
             mime_type AS mimeType,
             file_size AS fileSize,
@@ -74,16 +119,7 @@ export function createDisputeRepository(db: Database.Database) {
           ORDER BY created_at ASC
         `
       )
-      .all(disputeId) as Array<{
-      id: string;
-      originalFilename: string;
-      url: string;
-      mimeType: string;
-      fileSize: number;
-      width: number | null;
-      height: number | null;
-      createdAt: string;
-    }>;
+      .all(disputeId) as DisputeAttachment[];
 
     const opinions = db
       .prepare(
@@ -99,13 +135,7 @@ export function createDisputeRepository(db: Database.Database) {
           ORDER BY created_at ASC
         `
       )
-      .all(disputeId) as Array<{
-      id: string;
-      optionId: string;
-      nickname: string;
-      opinionText: string;
-      createdAt: string;
-    }>;
+      .all(disputeId) as DisputeOpinion[];
 
     const verdict =
       (db
@@ -120,14 +150,7 @@ export function createDisputeRepository(db: Database.Database) {
             WHERE dispute_id = ?
           `
         )
-        .get(disputeId) as
-        | {
-            chosenOptionId: string;
-            persona: string;
-            reasoning: string;
-            judgedAt: string;
-          }
-        | undefined) ?? null;
+        .get(disputeId) as DisputeVerdict | undefined) ?? null;
 
     return {
       ...dispute,
@@ -279,10 +302,94 @@ export function createDisputeRepository(db: Database.Database) {
     };
   }
 
+  function listDueDisputes(nowIso: string) {
+    return db
+      .prepare(
+        `
+          SELECT id
+          FROM disputes
+          WHERE status IN ('pending', 'judging_failed')
+            AND deadline_at <= ?
+          ORDER BY deadline_at ASC
+        `
+      )
+      .all(nowIso) as DueDispute[];
+  }
+
+  function markAsJudging(disputeId: string) {
+    const result = db
+      .prepare(
+        `
+          UPDATE disputes
+          SET status = 'judging', updated_at = @updatedAt
+          WHERE id = @disputeId AND status IN ('pending', 'judging_failed')
+        `
+      )
+      .run({
+        disputeId,
+        updatedAt: new Date().toISOString()
+      });
+
+    return result.changes > 0;
+  }
+
+  function saveVerdict(input: {
+    disputeId: string;
+    chosenOptionId: string;
+    persona: string;
+    reasoning: string;
+    rawProviderResponse: string;
+  }) {
+    const judgedAt = new Date().toISOString();
+
+    const transaction = db.transaction(() => {
+      db.prepare(`
+        INSERT INTO dispute_verdicts (id, dispute_id, chosen_option_id, persona, reasoning_text, raw_provider_response, judged_at)
+        VALUES (@id, @disputeId, @chosenOptionId, @persona, @reasoning, @rawProviderResponse, @judgedAt)
+      `).run({
+        id: randomUUID(),
+        disputeId: input.disputeId,
+        chosenOptionId: input.chosenOptionId,
+        persona: input.persona,
+        reasoning: input.reasoning,
+        rawProviderResponse: input.rawProviderResponse,
+        judgedAt
+      });
+
+      db.prepare(`
+        UPDATE disputes
+        SET status = 'judged', updated_at = @updatedAt
+        WHERE id = @disputeId
+      `).run({
+        disputeId: input.disputeId,
+        updatedAt: judgedAt
+      });
+    });
+
+    transaction();
+  }
+
+  function markJudgingFailed(disputeId: string, reason: string) {
+    db.prepare(`
+      UPDATE disputes
+      SET status = 'judging_failed', updated_at = @updatedAt
+      WHERE id = @disputeId
+    `).run({
+      disputeId,
+      updatedAt: new Date().toISOString()
+    });
+
+    return reason;
+  }
+
   return {
     createDispute,
     addOpinion,
     listDisputes,
-    getDisputeById
+    getDisputeById,
+    listDueDisputes,
+    markAsJudging,
+    saveVerdict,
+    markJudgingFailed
   };
 }
