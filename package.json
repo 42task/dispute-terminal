@@ -13,9 +13,10 @@
     "test": "npm run test:api && npm run test:web",
     "test:api": "npm --workspace apps/api run test",
     "test:web": "npm --workspace apps/web run test",
-    "test:codex-worklog-hook": "node --test tools/codex-worklog-hook/tests/*.test.mjs",
-    "install:codex-worklog-hook": "node tools/codex-worklog-hook/install-codex-worklog-hook.mjs",
-    "install:kiro-worklog-hook": "node tools/codex-worklog-hook/install-kiro-worklog-hook.mjs --project .",
+    "test:work-log": "node --test tools/work-log/tests/*.test.mjs",
+    "install:work-log:codex": "node tools/work-log/install-codex-work-log.mjs --project .",
+    "install:work-log:kiro": "node tools/work-log/install-kiro-work-log.mjs --project .",
+    "install:work-log:claude": "node tools/work-log/install-claude-code-work-log.mjs --project .",
     "smoke": "tsx scripts/smoke-e2e.ts"
   }
 }

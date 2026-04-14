@@ -31,23 +31,26 @@
    `npm run test`
 4. Smoke：
    `npm run smoke`
-5. Codex worklog hook：
-   `npm run test:codex-worklog-hook`
+5. Work Log 安装包：
+   `npm run test:work-log`
 
-## Worklog Hooks
+## Work Log
 
-本仓库通过子模块 `tools/codex-worklog-hook` 提供 Codex 和 Kiro 的工作日志安装包。
+本仓库通过子模块 `tools/work-log` 提供 Work Log 安装包，支持 Codex、Kiro 和 Claude Code。
 
 1. 初始化子模块：
    `git submodule update --init --recursive`
 2. 安装 Codex hook 到当前项目：
-   `node tools/codex-worklog-hook/install-codex-worklog-hook.mjs --project .`
+   `node tools/work-log/install-codex-work-log.mjs --project .`
 3. 安装 Kiro hook 到当前项目：
-   `node tools/codex-worklog-hook/install-kiro-worklog-hook.mjs --project .`
-4. 也可以直接使用 npm script：
-   `npm run install:codex-worklog-hook`
-   `npm run install:kiro-worklog-hook`
-5. 安装后重启 Codex / Kiro，使新的 hook 配置生效。
+   `node tools/work-log/install-kiro-work-log.mjs --project .`
+4. 安装 Claude Code hook 到当前项目：
+   `node tools/work-log/install-claude-code-work-log.mjs --project .`
+5. 也可以直接使用 npm script：
+   `npm run install:work-log:codex`
+   `npm run install:work-log:kiro`
+   `npm run install:work-log:claude`
+6. 安装后重启 Codex / Kiro / Claude Code，使新的 hook 配置生效。
 
 ## 构建
 

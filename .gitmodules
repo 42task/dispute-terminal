@@ -1,3 +1,3 @@
-[submodule "tools/codex-worklog-hook"]
-	path = tools/codex-worklog-hook
+[submodule "tools/work-log"]
+	path = tools/work-log
 	url = https://github.com/42task/work-log.git
