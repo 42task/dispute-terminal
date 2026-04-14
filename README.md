@@ -37,6 +37,7 @@
 ## Work Log
 
 本仓库通过子模块 `tools/work-log` 提供 Work Log 安装包，支持 Codex、Kiro 和 Claude Code。
+默认日志会统一写入项目根目录下的 `./work-log/raw-YYYY-MM-DD.md`。
 
 1. 初始化子模块：
    `git submodule update --init --recursive`
@@ -51,6 +52,7 @@
    `npm run install:work-log:kiro`
    `npm run install:work-log:claude`
 6. 安装后重启 Codex / Kiro / Claude Code，使新的 hook 配置生效。
+7. 如果不希望把日志提交到仓库，请自行决定是否将 `work-log/` 加入 `.gitignore`。
 
 ## 构建
 
