@@ -1,0 +1,130 @@
+:root {
+  --bg-top: #2f79c5;
+  --bg-bottom: #96d0c6;
+  --panel: rgba(255, 249, 232, 0.9);
+  --panel-strong: rgba(255, 242, 191, 0.92);
+  --ink: #172635;
+  --accent: #ff7b66;
+  --mint: #71e39d;
+  --cream: #fff0b2;
+  --line: rgba(23, 38, 53, 0.12);
+  font-family: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.5), transparent 18%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar,
+.hero-panel,
+.list-panel,
+.dispute-card {
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 12px 32px rgba(23, 38, 53, 0.08);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.hero-panel,
+.list-panel {
+  padding: 20px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+}
+
+.list-panel:last-child {
+  grid-column: 1 / -1;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: #674b00;
+}
+
+.subtitle,
+.card-meta,
+.muted {
+  opacity: 0.75;
+}
+
+.terminal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.card-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.dispute-card {
+  display: block;
+  padding: 16px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.status-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 12px;
+}
+
+.status-chip[data-status="judged"] {
+  background: var(--mint);
+}
+
+@media (max-width: 900px) {
+  .topbar,
+  .home-grid {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}
