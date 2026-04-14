@@ -31,6 +31,18 @@
    `npm run test`
 4. Smoke：
    `npm run smoke`
+5. Codex worklog hook：
+   `npm run test:codex-worklog-hook`
+
+## Codex Worklog Hook
+
+本仓库通过子模块 `tools/codex-worklog-hook` 提供 Codex 工作日志安装包。
+
+1. 初始化子模块：
+   `git submodule update --init --recursive`
+2. 安装到当前项目：
+   `node tools/codex-worklog-hook/install-codex-worklog-hook.mjs --project .`
+3. 安装后重启 Codex，使新的 hook 配置生效。
 
 ## 构建
 

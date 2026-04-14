@@ -13,6 +13,8 @@
     "test": "npm run test:api && npm run test:web",
     "test:api": "npm --workspace apps/api run test",
     "test:web": "npm --workspace apps/web run test",
+    "test:codex-worklog-hook": "node --test tools/codex-worklog-hook/tests/*.test.mjs",
+    "install:codex-worklog-hook": "node tools/codex-worklog-hook/install-codex-worklog-hook.mjs",
     "smoke": "tsx scripts/smoke-e2e.ts"
   }
 }
