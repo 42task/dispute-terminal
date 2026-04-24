@@ -1,71 +1,109 @@
-# Dispute Terminal
+# Dispute Terminal / 分歧终端机
 
-[Chinese README](./README.zh-CN.md)
+> DON'T PANIC — 把团队争执移交给宇宙里最不情愿上班的裁决装置。
 
-An MVP "dispute terminal" for startup teams. Throw disagreements into the machine, let `Marvin` deliver the default ruling, and wait for `Deep Thought` to appear once in a while.
+[中文说明](./README.zh-CN.md)
 
-## Local Development
+An MVP "dispute terminal" for startup teams. Throw disagreements into the machine — **Marvin** delivers the default ruling, and **Deep Thought** descends with a 4.2 % probability.
 
-1. Copy the environment file:
-   `cp .env.example .env`
-2. Install dependencies:
-   `npm install`
-3. Start the backend:
-   `npm run dev:api`
-4. Start the frontend:
-   `npm run dev:web`
+## Tech Stack
 
-## First-Run Model Calibration
+| Layer | Tech |
+|-------|------|
+| Frontend | Vue 3 + Vue Router + Vite |
+| Backend | Express 5 + TypeScript |
+| Database | SQLite (better-sqlite3) |
+| AI | OpenAI-compatible API (configurable base URL) |
+| Monorepo | npm workspaces |
+| Container | Docker multi-stage build |
 
-1. The first time you open the frontend, the app enters the terminal calibration screen before the normal product flow.
-2. Enter your `API Key`, `Base URL`, and `Model Name`. The values are then saved to SQLite.
-3. After calibration succeeds, the app automatically returns to the home page, and the UI no longer exposes a second calibration flow.
-4. If the database still has no calibration record, the real ruling pipeline remains disabled.
-5. `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL` in `.env` still work as backend fallback settings.
+## Quick Start
 
-## Testing
+```bash
+# 1. Clone
+git clone git@github.com:42task/dispute-terminal.git
+cd dispute-terminal
 
-1. Backend tests:
-   `npm run test:api`
-2. Frontend tests:
-   `npm run test:web`
-3. Full test suite:
-   `npm run test`
-4. Smoke test:
-   `npm run smoke`
-5. Work Log package tests:
-   `npm run test:work-log`
+# 2. Environment
+cp .env.example .env
+# Edit .env — at minimum set OPENAI_API_KEY
 
-## Work Log
+# 3. Install & run
+npm install
+npm run dev:api   # backend  → http://localhost:3008
+npm run dev:web   # frontend → http://localhost:5173
+```
 
-This repository uses the `tools/work-log` submodule to provide the Work Log package for Codex, Kiro, and Claude Code.
-By default, logs are written to `./work-log/raw-YYYY-MM-DD.md` at the project root.
+## First-Run Calibration
 
-1. Initialize submodules:
-   `git submodule update --init --recursive`
-2. Install the Codex hook for this project:
-   `node tools/work-log/install-codex-work-log.mjs --project .`
-3. Install the Kiro hook for this project:
-   `node tools/work-log/install-kiro-work-log.mjs --project .`
-4. Install the Claude Code hook for this project:
-   `node tools/work-log/install-claude-code-work-log.mjs --project .`
-5. You can also use the npm scripts:
-   `npm run install:work-log:codex`
-   `npm run install:work-log:kiro`
-   `npm run install:work-log:claude`
-6. Restart Codex, Kiro, or Claude Code after installation so the new hook configuration is loaded.
-7. If you do not want to commit logs, decide for yourself whether `work-log/` should be added to `.gitignore`.
+The first time you open the frontend, the app enters a **terminal calibration** screen.
+Enter your `API Key`, `Base URL`, and `Model Name` — values are saved to SQLite.
+After calibration the app redirects to the home page; the calibration UI won't appear again.
 
-## Build
+`.env` values (`OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL`) still work as backend fallbacks.
 
-1. Build everything:
-   `npm run build`
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev:api` | Start API in watch mode |
+| `npm run dev:web` | Start Vite dev server |
+| `npm run build` | Build API + Web |
+| `npm run test` | Run all tests |
+| `npm run test:api` | Backend tests only |
+| `npm run test:web` | Frontend tests only |
+| `npm run smoke` | End-to-end smoke test |
 
 ## Docker
 
-1. Build:
-   `docker compose build`
-2. Run:
-   `docker compose up`
+```bash
+# Build & run
+docker compose up --build
 
-Persistent data lives in `./data`, including the SQLite database and uploaded image attachments.
+# Or build the image directly
+docker build -t dispute-terminal .
+docker run -p 3008:3008 -v ./data:/app/data dispute-terminal
+```
+
+Persistent data (SQLite DB + uploaded attachments) lives in `/app/data`.
+
+## Environment Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `PORT` | `3008` | API server port |
+| `DATABASE_PATH` | `./data/dispute-terminal.sqlite` | SQLite file path |
+| `UPLOAD_DIR` | `./data/uploads` | Attachment storage directory |
+| `OPENAI_API_KEY` | — | OpenAI API key |
+| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible endpoint |
+| `OPENAI_MODEL` | `gpt-4o-mini` | Model name |
+| `LLM_PROVIDER` | `openai` | `openai` or `fake` |
+| `DEEP_THOUGHT_PROBABILITY` | `0.042` | Chance of Deep Thought appearing |
+| `SCHEDULER_INTERVAL_MS` | `5000` | Ruling scheduler poll interval |
+
+## Project Structure
+
+```
+dispute-terminal/
+├── apps/
+│   ├── api/          # Express backend
+│   │   ├── src/
+│   │   │   ├── db/           # SQLite setup & migrations
+│   │   │   ├── repositories/ # Data access layer
+│   │   │   ├── routes/       # API routes
+│   │   │   └── services/     # Ruling engine, scheduler, AI providers
+│   │   └── tests/
+│   └── web/          # Vue 3 frontend
+│       ├── src/
+│       │   ├── components/
+│       │   ├── views/
+│       │   └── lib/
+│       └── tests/
+├── Dockerfile
+├── docker-compose.yml
+└── package.json
+```
+
+## License
+
+MIT
